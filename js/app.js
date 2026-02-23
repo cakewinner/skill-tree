@@ -270,6 +270,9 @@
     });
   }
 
+  const prevStats = {};
+  Object.keys(STATS).forEach(k => { prevStats[k] = 0; });
+
   function computeStats() {
     const totals = {};
     Object.keys(STATS).forEach(k => { totals[k] = 0; });
@@ -282,10 +285,43 @@
     Object.entries(totals).forEach(([k, v]) => {
       const bar = document.getElementById('bar-' + k);
       const val = document.getElementById('val-' + k);
+      const oldVal = prevStats[k] || 0;
       if (bar) bar.style.width = Math.min(100, (v / maxPossible) * 100) + '%';
-      if (val) val.textContent = v;
+      if (val && oldVal !== v) {
+        animateValue(val, oldVal, v, 400);
+        val.classList.remove('stat-pop');
+        void val.offsetWidth;
+        val.classList.add('stat-pop');
+        if (v > oldVal) {
+          bar.classList.remove('stat-bar-glow');
+          void bar.offsetWidth;
+          bar.classList.add('stat-bar-glow');
+        }
+        const diff = v - oldVal;
+        const floater = document.createElement('span');
+        floater.className = 'stat-float';
+        floater.textContent = (diff > 0 ? '+' : '') + diff;
+        floater.style.color = STATS[k].color;
+        val.parentElement.appendChild(floater);
+        const rect = val.getBoundingClientRect();
+        const parentRect = val.parentElement.getBoundingClientRect();
+        floater.style.left = (rect.left - parentRect.left + rect.width / 2) + 'px';
+        floater.addEventListener('animationend', () => floater.remove());
+      }
+      prevStats[k] = v;
     });
     return totals;
+  }
+
+  function animateValue(el, from, to, duration) {
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      el.textContent = Math.round(from + (to - from) * ease);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   // ── Refresh visuals ──────────────────────────
