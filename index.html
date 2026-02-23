@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Tree</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="world">
+    <canvas id="bg-canvas"></canvas>
+    <svg id="tree-svg" xmlns="http://www.w3.org/2000/svg" width="3000" height="2150"></svg>
+  </div>
+
+  <div class="hud">
+    <div class="hud-item">
+      <button id="btn-menu" class="hud-btn" title="All Skills">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Skills
+      </button>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Points</span>
+      <span id="points-value" class="hud-val pts">30</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Unlocked</span>
+      <span class="hud-val cnt"><span id="unlocked-count">0</span> / <span id="total-count">78</span></span>
+    </div>
+    <div class="hud-item">
+      <button id="btn-share" class="hud-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Share
+      </button>
+    </div>
+    <div class="hud-item">
+      <button id="btn-reset" class="hud-btn">Reset</button>
+    </div>
+  </div>
+
+  <div id="skills-panel" class="skills-panel">
+    <div class="sp-header">
+      <span class="sp-title">All Skills</span>
+      <button id="sp-close" class="sp-close">&times;</button>
+    </div>
+    <input id="sp-search" class="sp-search" type="text" placeholder="Search skills...">
+    <div id="sp-list" class="sp-list"></div>
+  </div>
+
+  <div id="stats-panel" class="stats-panel">
+    <span class="stats-title">Stats</span>
+    <div id="stats-bars" style="display:contents"></div>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <div class="zoom-ctrl">
+    <button id="zoom-in">+</button>
+    <button id="zoom-out">&minus;</button>
+    <button id="zoom-fit" style="font-size:12px">&#9678;</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div class="hint">Click a node to unlock &middot; Scroll to zoom &middot; Drag to pan</div>
+
+  <div id="reset-modal" class="modal">
+    <div class="modal-box">
+      <h3>Reset Tree?</h3>
+      <p>All progress will be lost.</p>
+      <div class="btns">
+        <button id="reset-cancel" class="cancel">Cancel</button>
+        <button id="reset-confirm" class="confirm">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
